@@ -1,0 +1,272 @@
+
+<h2 class="sr-only">MyMessage tech stack and file structure — interactive reference</h2>
+<style>
+
+:root{
+  --color-background-info:#1e3a8a;
+  --color-text-info:#93c5fd;
+  --color-border-info:#3b82f6;
+  --color-background-success:#14532d;
+  --color-text-success:#86efac;
+  --color-border-success:#22c55e;
+  --color-background-warning:#78350f;
+  --color-text-warning:#fde68a;
+  --color-border-warning:#f59e0b;
+  --color-background-danger:#7f1d1d;
+  --color-text-danger:#fca5a5;
+  --color-border-danger:#ef4444;
+  --color-background-secondary:#262626;
+  --color-text-secondary:#d4d4d4;
+  --color-border-secondary:#525252;
+  --color-text-primary:#ffffff;
+  --color-text-tertiary:#a3a3a3;
+  --font-mono:Consolas,Monaco,monospace;
+  --font-sans:Arial,Helvetica,sans-serif;
+  --border-radius-md:10px;
+}
+body{
+  background:#111827;
+  color:#ffffff;
+  font-family:Arial,Helvetica,sans-serif;
+  padding:20px;
+}
+
+
+.tabs{display:flex;gap:8px;margin-bottom:1.25rem;padding-top:1rem}
+.tb{padding:6px 14px;border:0.5px solid var(--color-border-secondary);background:transparent;border-radius:var(--border-radius-md);font-size:13px;color:var(--color-text-secondary);cursor:pointer}
+.tb:hover{background:var(--color-background-secondary)}
+.tb.on{background:var(--color-background-secondary);color:var(--color-text-primary);font-weight:500;border-color:var(--color-border-primary)}
+.vw{display:none}.vw.on{display:block}
+.row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.row:last-child{border-bottom:none}
+.cat{min-width:86px;font-size:11px;font-weight:500;color:var(--color-text-tertiary);padding-top:5px;text-transform:uppercase;letter-spacing:.06em;flex-shrink:0}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pill{display:inline-flex;align-items:center;gap:3px;font-size:12px;padding:3px 8px;border-radius:20px;border:0.5px solid transparent;white-space:nowrap}
+.pf{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.pb{background:var(--color-background-success);color:var(--color-text-success);border-color:var(--color-border-success)}
+.pd{background:var(--color-background-warning);color:var(--color-text-warning);border-color:var(--color-border-warning)}
+.ps{background:var(--color-background-danger);color:var(--color-text-danger);border-color:var(--color-border-danger)}
+.pg{background:var(--color-background-secondary);color:var(--color-text-secondary);border-color:var(--color-border-secondary)}
+.sub{font-size:10px;opacity:.65;margin-left:2px}
+.tw{font-family:var(--font-mono);font-size:12px;line-height:2;overflow-x:auto;padding-bottom:1rem}
+.fi{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.fi .ic{font-size:13px;color:var(--color-text-tertiary);line-height:1}
+.fi .nm{color:var(--color-text-primary)}
+.fi.fld>.nm{font-weight:500}
+.fi.fle>.nm{color:var(--color-text-secondary)}
+.fi .nt{font-size:10.5px;color:var(--color-text-tertiary);margin-left:4px;font-family:var(--font-sans);font-style:italic}
+.fi.fld{cursor:pointer}.fi.fld:hover>.nm{color:var(--color-text-info)}
+.ch{margin-left:16px}
+.br{display:flex;align-items:center;gap:8px;margin-bottom:1rem;flex-wrap:wrap;padding-top:.25rem}
+.bdg{font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px;border:0.5px solid transparent}
+</style>
+
+<div class="tabs">
+  <button class="tb on" onclick="sw('stack',this)">Tech Stack</button>
+  <button class="tb" onclick="sw('fe',this)">Frontend Files</button>
+  <button class="tb" onclick="sw('be',this)">Backend Files</button>
+</div>
+
+<div id="vstack" class="vw on">
+  <div class="row"><span class="cat">Frontend</span><div class="pills">
+    <span class="pill pf"><i class="ti ti-brand-nextjs" aria-hidden="true"></i>Next.js 15</span>
+    <span class="pill pf"><i class="ti ti-brand-typescript" aria-hidden="true"></i>TypeScript</span>
+    <span class="pill pf">Tailwind CSS v4</span>
+    <span class="pill pf">Zustand</span>
+    <span class="pill pf">Clerk Next.js SDK</span>
+    <span class="pill pf">Pusher-JS</span>
+    <span class="pill pf">Axios</span>
+  </div></div>
+  <div class="row"><span class="cat">Backend</span><div class="pills">
+    <span class="pill pb">NestJS</span>
+    <span class="pill pb"><i class="ti ti-brand-typescript" aria-hidden="true"></i>TypeScript</span>
+    <span class="pill pb">Prisma</span>
+    <span class="pill pb">Mongoose</span>
+    <span class="pill pb">ioredis</span>
+    <span class="pill pb">Pusher Server</span>
+    <span class="pill pb">@clerk/backend</span>
+    <span class="pill pb">class-validator</span>
+    <span class="pill pb">Multer</span>
+  </div></div>
+  <div class="row"><span class="cat">Databases</span><div class="pills">
+    <span class="pill pd">PostgreSQL<span class="sub">Neon</span></span>
+    <span class="pill pd">MongoDB<span class="sub">Atlas</span></span>
+    <span class="pill pd">Redis<span class="sub">Upstash</span></span>
+  </div></div>
+  <div class="row"><span class="cat">Storage</span><div class="pills">
+    <span class="pill ps">Cloudinary<span class="sub">default</span></span>
+    <span class="pill pg">AWS S3<span class="sub">swappable</span></span>
+    <span class="pill pg">ImageKit<span class="sub">swappable</span></span>
+  </div></div>
+  <div class="row"><span class="cat">Deploy</span><div class="pills">
+    <span class="pill pg">Vercel<span class="sub">frontend</span></span>
+    <span class="pill pg">Railway<span class="sub">backend</span></span>
+    <span class="pill pg">Neon</span>
+    <span class="pill pg">MongoDB Atlas</span>
+    <span class="pill pg">Upstash</span>
+  </div></div>
+</div>
+
+<div id="vfe" class="vw">
+  <div class="br">
+    <span class="bdg pf">Next.js 15 App Router</span>
+    <span style="font-size:12px;color:var(--color-text-tertiary)">Vercel · repo: mymessage-frontend</span>
+  </div>
+  <div id="fe-tree" class="tw"></div>
+</div>
+
+<div id="vbe" class="vw">
+  <div class="br">
+    <span class="bdg pb">NestJS</span>
+    <span style="font-size:12px;color:var(--color-text-tertiary)">Railway · repo: mymessage-backend</span>
+  </div>
+  <div id="be-tree" class="tw"></div>
+</div>
+
+<script>
+function sw(id,btn){document.querySelectorAll('.vw,.tb').forEach(e=>e.classList.remove('on'));document.getElementById('v'+id).classList.add('on');btn.classList.add('on')}
+function toggle(id,el){const d=document.getElementById(id);if(!d)return;const open=d.style.display!=='none';d.style.display=open?'none':'block';const ic=el.querySelector('.ic');if(ic){ic.classList.remove('ti-folder','ti-folder-open');ic.classList.add(open?'ti-folder':'ti-folder-open')}}
+function gic(n){if(n.endsWith('.ts')||n.endsWith('.tsx'))return'ti-brand-typescript';if(n.endsWith('.prisma'))return'ti-database';if(n.endsWith('.json'))return'ti-file-code';if(n.endsWith('.mp3'))return'ti-music';if(n.endsWith('.jpg')||n.endsWith('.png'))return'ti-photo';if(n.includes('.env')||n.includes('.example'))return'ti-file-description';if(n==='...')return'ti-dots';return'ti-file'}
+function rt(nodes,d){d=d||0;return nodes.map(function(n){var iF=n.t==='folder'||n.t==='root',iR=n.t==='root',open=d<2;var ic=iF?(open?'ti-folder-open':'ti-folder'):gic(n.n);var id='x'+Math.random().toString(36).slice(2,6);var nt=n.nt?'<span class="nt">— '+n.nt+'</span>':'';var ch=n.c?'<div id="'+id+'" class="ch"'+(open?'':' style="display:none"')+'>'+rt(n.c,d+1)+'</div>':'';var cl=iF&&!iR?' onclick="toggle(\''+id+'\',this)"':'';return'<div class="fi '+(iF?'fld':'fle')+'"'+cl+'><i class="ti '+ic+' ic" aria-hidden="true"></i><span class="nm">'+n.n+'</span>'+nt+'</div>'+ch}).join('')}
+
+var fe=[{n:'mymessage-frontend/',t:'root',c:[
+  {n:'app/',t:'folder',c:[
+    {n:'layout.tsx',t:'file',nt:'ClerkProvider · ThemeProvider · Toaster'},
+    {n:'page.tsx',t:'file',nt:'Redirect → /auth or /chat based on auth state'},
+    {n:'auth/',t:'folder',c:[{n:'page.tsx',t:'file',nt:'Clerk SignIn + SignUp UI'}]},
+    {n:'chat/',t:'folder',c:[
+      {n:'layout.tsx',t:'file',nt:'Two-panel layout · Pusher init · heartbeat'},
+      {n:'page.tsx',t:'file',nt:'Welcome / empty state'},
+      {n:'[conversationId]/',t:'folder',c:[{n:'page.tsx',t:'file',nt:'Active chat: header + messages + composer'}]}
+    ]}
+  ]},
+  {n:'components/',t:'folder',c:[
+    {n:'chat/',t:'folder',c:[
+      {n:'ChatSidebar.tsx',t:'file',nt:'Search · Chats/Users tabs · online dots'},
+      {n:'ChatHeader.tsx',t:'file',nt:'Partner info · settings gear icon'},
+      {n:'MessageList.tsx',t:'file',nt:'Scrollable feed · auto-scroll · date groups'},
+      {n:'MessageBubble.tsx',t:'file',nt:'Sent/received bubble · media display'},
+      {n:'ChatComposer.tsx',t:'file',nt:'Input · emoji · file attach · send'},
+      {n:'TypingIndicator.tsx',t:'file',nt:'Animated dots from Pusher typing event'}
+    ]},
+    {n:'settings/',t:'folder',c:[
+      {n:'SettingsModal.tsx',t:'file',nt:'Full-screen modal with 3 tabs'},
+      {n:'ThemeTab.tsx',t:'file',nt:'Dark/light toggle + accent color swatches'},
+      {n:'BackdropTab.tsx',t:'file',nt:'Wallpaper presets + custom upload/delete'},
+      {n:'SoundsTab.tsx',t:'file',nt:'Keystroke · notification · ambient pickers'}
+    ]},
+    {n:'ui/',t:'folder',c:[
+      {n:'Avatar.tsx',t:'file',nt:'Profile pic with optional online dot overlay'},
+      {n:'OnlineDot.tsx',t:'file'},
+      {n:'LoadingSpinner.tsx',t:'file'}
+    ]},
+    {n:'providers/',t:'folder',c:[
+      {n:'ThemeProvider.tsx',t:'file',nt:'Applies CSS vars + data-theme to :root'},
+      {n:'WallpaperProvider.tsx',t:'file',nt:'Sets --wallpaper-bg CSS variable'}
+    ]}
+  ]},
+  {n:'store/',t:'folder',c:[
+    {n:'useAuthStore.ts',t:'file',nt:'authUser · onlineUsers Set · Pusher instance'},
+    {n:'useChatStore.ts',t:'file',nt:'conversations · messages · sendMessage'},
+    {n:'useSettingsStore.ts',t:'file',nt:'theme · wallpaper · sounds · persisted to localStorage'}
+  ]},
+  {n:'hooks/',t:'folder',c:[
+    {n:'usePusher.ts',t:'file',nt:'Manages Pusher channel subscriptions'},
+    {n:'useSound.ts',t:'file',nt:'Keystroke · notification · ambient audio engine'},
+    {n:'useTyping.ts',t:'file',nt:'Debounced POST /presence/typing'},
+    {n:'usePresence.ts',t:'file',nt:'20s heartbeat interval → POST /presence/heartbeat'}
+  ]},
+  {n:'lib/',t:'folder',c:[
+    {n:'axios.ts',t:'file',nt:'Instance with Clerk Bearer token interceptor'},
+    {n:'utils.ts',t:'file',nt:'formatTime · cn() · accent color map · presets'}
+  ]},
+  {n:'types/',t:'folder',c:[
+    {n:'user.types.ts',t:'file'},{n:'conversation.types.ts',t:'file'},
+    {n:'message.types.ts',t:'file'},{n:'settings.types.ts',t:'file'}
+  ]},
+  {n:'public/',t:'folder',c:[
+    {n:'sounds/',t:'folder',c:[{n:'keystroke-default.mp3',t:'file'},{n:'notify-default.mp3',t:'file'},{n:'ambient-lofi.mp3',t:'file'}]},
+    {n:'wallpapers/',t:'folder',c:[{n:'wallpaper-1.jpg',t:'file'},{n:'wallpaper-2.jpg',t:'file'},{n:'wallpaper-3.jpg',t:'file'}]}
+  ]},
+  {n:'.env.local.example',t:'file',nt:'All required env vars documented'},
+  {n:'next.config.ts',t:'file'},{n:'tailwind.config.ts',t:'file'}
+]}];
+
+var be=[{n:'mymessage-backend/',t:'root',c:[
+  {n:'src/',t:'folder',c:[
+    {n:'main.ts',t:'file',nt:'Bootstrap · global pipes · filters · helmet · CORS'},
+    {n:'app.module.ts',t:'file',nt:'Root module — imports all feature modules'},
+    {n:'common/',t:'folder',c:[
+      {n:'filters/',t:'folder',c:[{n:'http-exception.filter.ts',t:'file',nt:'Consistent error shape: { statusCode, message, timestamp }'}]},
+      {n:'guards/',t:'folder',c:[{n:'clerk-auth.guard.ts',t:'file',nt:'Verifies Clerk JWT via @clerk/backend · attaches userId to req'}]},
+      {n:'interceptors/',t:'folder',c:[{n:'logging.interceptor.ts',t:'file'}]},
+      {n:'decorators/',t:'folder',c:[{n:'current-user.decorator.ts',t:'file',nt:'@CurrentUser() → extracts userId from request'}]}
+    ]},
+    {n:'config/',t:'folder',c:[{n:'config.module.ts',t:'file',nt:'@nestjs/config + Joi — app refuses to start on missing vars'}]},
+    {n:'prisma/',t:'folder',c:[{n:'prisma.service.ts',t:'file',nt:'PrismaClient wrapper'},{n:'prisma.module.ts',t:'file'}]},
+    {n:'mongoose/',t:'folder',c:[
+      {n:'mongoose.module.ts',t:'file'},
+      {n:'schemas/',t:'folder',c:[
+        {n:'conversation.schema.ts',t:'file',nt:'participants · lastMessage · unreadCounts'},
+        {n:'message.schema.ts',t:'file',nt:'conversationId · senderId · text · media · readBy'}
+      ]}
+    ]},
+    {n:'redis/',t:'folder',c:[{n:'redis.service.ts',t:'file',nt:'ioredis wrapper — get/set/setex/del/keys'},{n:'redis.module.ts',t:'file'}]},
+    {n:'pusher/',t:'folder',c:[{n:'pusher.service.ts',t:'file',nt:'trigger() · authenticate() for channel auth'},{n:'pusher.module.ts',t:'file'}]},
+    {n:'storage/',t:'folder',c:[
+      {n:'storage.interface.ts',t:'file',nt:'IStorageProvider: upload · delete · getOptimizedUrl'},
+      {n:'storage.service.ts',t:'file',nt:'Delegates to active provider'},
+      {n:'storage.module.ts',t:'file',nt:'Factory: reads STORAGE_PROVIDER env → instantiates provider'},
+      {n:'providers/',t:'folder',c:[
+        {n:'cloudinary.provider.ts',t:'file',nt:'Default — Cloudinary SDK implementation'},
+        {n:'s3.provider.ts',t:'file',nt:'Stub — set STORAGE_PROVIDER=s3 to activate'}
+      ]}
+    ]},
+    {n:'webhooks/',t:'folder',c:[
+      {n:'clerk/',t:'folder',c:[
+        {n:'clerk-webhook.controller.ts',t:'file',nt:'POST /webhooks/clerk — svix signature verified'},
+        {n:'clerk-webhook.service.ts',t:'file',nt:'user.created/updated → upsert · deleted → delete'}
+      ]},
+      {n:'webhooks.module.ts',t:'file'}
+    ]},
+    {n:'users/',t:'folder',c:[
+      {n:'users.controller.ts',t:'file',nt:'GET /users · /users/me · PATCH /users/me/preferences'},
+      {n:'users.service.ts',t:'file'},{n:'dto/',t:'folder',c:[{n:'update-preferences.dto.ts',t:'file'}]},{n:'users.module.ts',t:'file'}
+    ]},
+    {n:'conversations/',t:'folder',c:[
+      {n:'conversations.controller.ts',t:'file',nt:'GET /conversations · POST · PATCH /:id/read'},
+      {n:'conversations.service.ts',t:'file',nt:'findOrCreate DM (sorted participants + upsert)'},
+      {n:'dto/',t:'folder',c:[{n:'create-conversation.dto.ts',t:'file'}]},{n:'conversations.module.ts',t:'file'}
+    ]},
+    {n:'messages/',t:'folder',c:[
+      {n:'messages.controller.ts',t:'file',nt:'GET /:convId · POST · DELETE /:id'},
+      {n:'messages.service.ts',t:'file',nt:'Save → update conversation → trigger Pusher'},
+      {n:'dto/',t:'folder',c:[{n:'send-message.dto.ts',t:'file'},{n:'get-messages.dto.ts',t:'file',nt:'Cursor-based pagination params'}]},
+      {n:'messages.module.ts',t:'file'}
+    ]},
+    {n:'presence/',t:'folder',c:[
+      {n:'presence.controller.ts',t:'file',nt:'POST /heartbeat · POST /typing · GET /online'},
+      {n:'presence.service.ts',t:'file',nt:'Redis SETEX — TTL auto-expires (no cleanup jobs needed)'},
+      {n:'presence.module.ts',t:'file'}
+    ]},
+    {n:'media/',t:'folder',c:[
+      {n:'media.controller.ts',t:'file',nt:'POST /media/upload · DELETE /media/:publicId'},
+      {n:'media.service.ts',t:'file'},{n:'media.module.ts',t:'file'}
+    ]},
+    {n:'pusher-auth/',t:'folder',c:[
+      {n:'pusher-auth.controller.ts',t:'file',nt:'POST /pusher/auth — protected by ClerkAuthGuard'},
+      {n:'pusher-auth.module.ts',t:'file'}
+    ]}
+  ]},
+  {n:'prisma/',t:'folder',c:[
+    {n:'schema.prisma',t:'file',nt:'User model: clerkId · email · fullName · preferences JSON'},
+    {n:'migrations/',t:'folder',c:[{n:'...',t:'file'}]}
+  ]},
+  {n:'scripts/',t:'folder',c:[{n:'clean-all.ts',t:'file',nt:'Wipe Prisma · MongoDB · Cloudinary · Clerk users (dev only)'}]},
+  {n:'.env.example',t:'file',nt:'All required env vars with inline documentation'},
+  {n:'nest-cli.json',t:'file'},{n:'tsconfig.json',t:'file'}
+]}];
+
+document.getElementById('fe-tree').innerHTML=rt(fe,0);
+document.getElementById('be-tree').innerHTML=rt(be,0);
+</script>

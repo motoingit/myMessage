@@ -1,0 +1,45 @@
+{
+  "name": "backend-nestjs",
+  "private": true,
+  "packageManager": "npm@10.9.0",
+  "scripts": {
+    "dev": "ts-node src/main.ts",
+    "build": "tsc",
+    "start": "node dist/src/main.js",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "prisma db seed"
+  },
+  "dependencies": {
+    "@clerk/backend": "^1.24.1",
+    "@nestjs/common": "^11.1.17",
+    "@nestjs/config": "^4.0.0",
+    "@nestjs/core": "^11.1.17",
+    "@nestjs/mongoose": "^11.0.1",
+    "@nestjs/platform-express": "^11.1.17",
+    "@nestjs/throttler": "^6.4.0",
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "dotenv": "^17.2.3",
+    "helmet": "^8.0.0",
+    "imagekit": "^5.2.0",
+    "ioredis": "^5.4.1",
+    "joi": "^17.13.3",
+    "mongoose": "^8.10.0",
+    "pusher": "^5.2.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "svix": "^1.44.0"
+  },
+  "devDependencies": {
+    "@types/multer": "^1.4.12",
+    "@types/node": "^25.5.0",
+    "prisma": "^7.8.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  }
+}

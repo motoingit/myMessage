@@ -1,0 +1,67 @@
+//? https://chatgpt.com/s/t_6a3407d07b2481918d58d11f1109e474
+{
+  "compilerOptions": {
+    /* =========================
+       JavaScript Compatibility
+       ========================= */
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    /* =========================
+       Module System
+       ========================= */
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    /* =========================
+       React / Next.js
+       ========================= */
+    "jsx": "react-jsx",
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    /* =========================
+       Type Safety
+       ========================= */
+    "strict": true,
+    "isolatedModules": true,
+    /* =========================
+       Import Features
+       ========================= */
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowJs": true,
+    /* =========================
+       Build Performance
+       ========================= */
+    "incremental": true,
+    "skipLibCheck": true,
+    /* =========================
+       Output Control
+       ========================= */
+    "noEmit": true,
+    /* =========================
+       Path Aliases
+       ========================= */
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.mts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
